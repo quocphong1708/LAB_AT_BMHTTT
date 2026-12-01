@@ -1,0 +1,25 @@
+LINK VIDEO: https://youtu.be/7pULbUjU_Sw
+# LAB 13: TRAO ĐỔI KHÓA DIFFIE–HELLMAN & KẾT NỐI SQL SERVER
+*Học phần: An toàn và Bảo mật thông tin*
+
+## 👤 Thông tin sinh viên
+- **Họ và tên:**TRƯƠNG VĂN QUỐC PHONG
+- **Mã số sinh viên:**1150080153
+- **Lớp:** 11_ĐH_CNPM2
+
+## 📁 Cấu trúc thư mục dự án nộp bài
+- `pom.xml`: Cấu hình dự án Maven sử dụng JDK 17 và thư viện `mssql-jdbc` (version 12.8.1.jre11).
+- `src/main/java/week_04/`: Mã nguồn Java và các tệp giao diện kéo thả `.form`:
+  - Lớp xử lý & CSDL: `CryptoUtil.java`, `LocalExchange.java`, `FileTextIO.java`, `DbConfig.java`, `HistoryDao.java`.
+  - Giao diện quản trị SQL: `frm_KetNoiSQL.java`, `frm_LichSu.java`.
+  - Giao thức Diffie–Hellman (Bài 4.1): `frm_Alice.java`, `frm_Bob.java`.
+- `data_lab4/`: Chứa các tệp khóa công khai (`A.pub`, `B.pub`) và khóa DES dẫn xuất (`A.txt`, `B.txt`) sinh ra trong quá trình trao đổi khóa.
+- `03_SQL_SERVER/`: Chứa kịch bản `01_Tao_CSDL.sql` và `02_Tao_User_SQL.sql` khởi tạo CSDL `LAB4_DHSocket` và bảng `dbo.EventHistory`.
+- `HinhAnh_KetQua/`: Hình ảnh minh chứng kết nối thành công SQL Server (cổng `14333`) và kết quả đối chiếu vân tay SHA-256, khóa DES trùng khớp giữa Alice và Bob.
+
+## ⚙️ Hướng dẫn cài đặt và chạy chương trình
+1. Chạy lần lượt 2 tệp trong thư mục `03_SQL_SERVER` trên SQL Server (cổng `14333`) để khởi tạo CSDL `LAB4_DHSocket` và tài khoản `lab4_user`.
+2. Mở thư mục `LAB4_DHSocket` bằng **Apache NetBeans (bản 20 trở lên)** với **JDK 17**.
+3. Nhấn `Shift + F11` (**Clean and Build**) để Maven tải tự động driver kết nối.
+4. Nhấp chuột phải vào `frm_KetNoiSQL.java` ➡️ chọn **Run File** (`Shift + F6`), nhập mật khẩu `LabUser@2026` để kết nối cơ sở dữ liệu.
+5. Chạy đồng thời `frm_Alice.java` và `frm_Bob.java` (`Shift + F6`), thực hiện lần lượt các bước tạo khóa, trao đổi khóa công khai, tính bí mật chung và xuất khóa DES để kiểm tra tính trùng khớp.
