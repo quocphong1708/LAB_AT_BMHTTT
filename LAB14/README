@@ -1,1 +1,25 @@
+LINK VIDEO:https://youtu.be/S-_lMiqaqJ4
+# LAB 14: HÀM BĂM (MD5, SHA), BCRYPT & KẾT NỐI SQL SERVER
+*Học phần: An toàn và Bảo mật thông tin*
+
+## 👤 Thông tin sinh viên
+- **Họ và tên:** TRƯƠNG VĂN QUỐC PHONG
+- **Mã số sinh viên:** 1150080153
+- **Lớp:** 11_ĐH_CNPM2
+
+## 📁 Cấu trúc thư mục dự án nộp bài
+- `pom.xml`: Cấu hình dự án Maven sử dụng JDK 17, tích hợp `mssql-jdbc` (12.8.1.jre11), `bcprov-jdk18on`, `bcpkix-jdk18on` và `jbcrypt` (0.4).
+- `src/main/java/week_05/`: Mã nguồn Java và các tệp giao diện kéo thả `.form`:
+  - Lớp xử lý nền tảng & CSDL: `HashUtil.java`, `FileTextIO.java`, `DbConfig.java`, `HistoryDao.java`, `UserDao.java`.
+  - Giao diện quản trị SQL: `frm_KetNoiSQL.java`, `frm_LichSu.java`.
+  - Các bài thực hành đã hoàn thành: `MD5Util.java`, `frm_MD5.java` (Bài 5.1), `SHAUtil.java`, `frm_SHA.java` (Bài 5.2), `BCryptUtil.java`, `frm_BCrypt.java` (Bài 5.5).
+- `03_SQL_SERVER/`: Chứa các kịch bản `01_TAO_CSDL.sql`, `02_TAO_TAI_KHOAN.sql` và `03_KIEM_TRA.sql` khởi tạo và kiểm tra CSDL `LAB5_HamBam`.
+- `HinhAnh_KetQua/`: Hình ảnh minh chứng kết nối thành công SQL Server (cổng `14333`) và kết quả kiểm thử các thuật toán MD5, SHA-1/256/512, BCrypt.
+
+## ⚙️ Hướng dẫn cài đặt và chạy chương trình
+1. Chạy lần lượt 2 tệp `01_TAO_CSDL.sql` và `02_TAO_TAI_KHOAN.sql` trong thư mục `03_SQL_SERVER` trên SQL Server (cổng `14333`) để khởi tạo CSDL `LAB5_HamBam` và tài khoản `lab5_user`.
+2. Mở thư mục `LAB5_HamBam` bằng **Apache NetBeans (bản 20 trở lên)** với **JDK 17**.
+3. Nhấn `Shift + F11` (**Clean and Build**) để Maven tải tự động các thư viện phụ thuộc.
+4. Nhấp chuột phải vào `frm_KetNoiSQL.java` ➡️ chọn **Run File** (`Shift + F6`), nhập mật khẩu `LabUser@2026` để kết nối cơ sở dữ liệu.
+5. Mở và chạy kiểm thử từng form chức năng (`frm_MD5.java`, `frm_SHA.java`, `frm_BCrypt.java`) bằng phím tắt `Shift + F6`.
 
