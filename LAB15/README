@@ -1,1 +1,26 @@
+Link youtube:https://youtu.be/wm6eBj6ikSE
+# LAB 6: AN TOÀN MẠNG VÀ GIÁM SÁT HỆ THỐNG
+*Học phần: Thực hành Bảo mật thông tin nâng cao*
+
+## 👤 Thông tin sinh viên
+- **Họ và tên:** trương văn quốc phong
+- **Mã số sinh viên:** 1150080153
+- **Lớp:** 11_đh_cnpm2
+
+## 📁 Cấu trúc mã nguồn nộp bài
+- `requirements.txt`: Danh sách thư viện phụ thuộc (`scapy`, `requests`, `psutil`, `python-telegram-bot`).
+- `hello.py`, `python_co_ban.py`, `kiem_tra_moi_truong.py`: Các tệp kiểm tra môi trường Python 3.12, Npcap và card Loopback.
+- `webserver/`: Máy chủ HTTP 3 bậc (`webserver_b1.py`, `webserver.py`, `webserver-html.py`, `index.html`, `admin.html`).
+- `netscanner/network_scanner.py`: Quét ARP đối chiếu địa chỉ IP và MAC của Default Gateway.
+- `netcapture/network_capture.py`: Bắt gói tin TCP bắt tay 3 bước (`S`, `SA`, `A`) trên giao diện Loopback.
+- `portscanner/port_scanner.py`: Kiểm tra trạng thái đóng/mở cổng TCP (`80`, `443`, `8080`).
+- `icmp/`: Lắng nghe gói Echo Request/Reply (`icmp_listen.py`) và chỉnh sửa bản sao ICMP ngoại tuyến (`icmp_change.py`).
+- `monitor/`: Giám sát tài nguyên CPU, RAM, Disk, Network (`monitor_b1.py`, `monitor.py`) và tạo bản tin giám sát ngoại tuyến (`monitor-bot-offline.py`).
+
+## ⚙️ Hướng dẫn chạy chương trình
+1. Mở thư mục dự án bằng Visual Studio Code, khởi tạo môi trường ảo: `py -3.12 -m venv .venv` (hoặc `python -m venv .venv`).
+2. Cài đặt thư viện từ tệp cấu hình: `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+3. Chạy từng kịch bản thực hành bằng trình thông dịch trong `.venv` (ví dụ: `.\.venv\Scripts\python.exe .\webserver\webserver-html.py`).
+
+> **Ghi chú Bài 06:** Thực hành theo nhánh ngoại tuyến (`monitor-bot-offline.py`) để kiểm tra định dạng bản tin và chu kỳ đo CPU/RAM thực tế tại máy cục bộ; chưa thực hiện gửi và nhận tin nhắn thật qua API Telegram.
 
